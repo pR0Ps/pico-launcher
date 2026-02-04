@@ -21,6 +21,10 @@ std::unique_ptr<const FileInfo*[]> SdFolder::FilterAndSort(
     for (int i = 0; i < _fileCount; i++)
     {
         const FileInfo* file = _files[i];
+        const auto filename = file->GetFileName();
+        if (filename[0] == '_' || filename[0] == '.'){
+            continue;
+        }
         auto classification = file->GetFileType()->GetClassification();
         if (classification != FileTypeClassification::Unknown)
         {
